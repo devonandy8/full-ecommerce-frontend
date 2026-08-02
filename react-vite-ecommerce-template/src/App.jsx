@@ -18,7 +18,7 @@ import styles from "./App.module.css";
 
 function App() {
   return (
-    <Router>
+    <Router basename="/full-ecommerce-frontend">
       <CartProvider>
         <WishlistProvider>
           <SearchProvider>
