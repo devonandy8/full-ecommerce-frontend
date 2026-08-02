@@ -25,7 +25,20 @@ export const Category = () => {
     setProducts(categoryProducts);
     setFilteredProducts(categoryProducts);
     setDisplayCount(12);
-  }, [category]);
+    
+    const categoryName = categoryData.name;
+    document.title = `${categoryName} - Vonte LAYERS | Shop ${categoryName} Collection`;
+    const metaDescription = document.querySelector('meta[name="description"]');
+    const description = `Browse our ${categoryName.toLowerCase()} collection at Vonte LAYERS. Find premium quality ${categoryName.toLowerCase()} with free shipping on orders over $50.`;
+    if (metaDescription) {
+      metaDescription.setAttribute('content', description);
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'description';
+      meta.content = description;
+      document.getElementsByTagName('head')[0].appendChild(meta);
+    }
+  }, [category, categoryData]);
 
   useEffect(() => {
     let filtered = [...products];

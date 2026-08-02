@@ -17,6 +17,19 @@ export const Trends = () => {
   const [displayCount, setDisplayCount] = useState(12);
 
   useEffect(() => {
+    document.title = 'Top Trends - Vonte LAYERS';
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Discover the latest trending products at Vonte LAYERS. Shop the most popular fashion items and stay ahead of the trends.');
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'description';
+      meta.content = 'Discover the latest trending products at Vonte LAYERS. Shop the most popular fashion items and stay ahead of the trends.';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+    }
+  }, []);
+
+  useEffect(() => {
     let filtered = [...allProducts];
 
     // Price filter

@@ -11,6 +11,9 @@ import { Product } from "./pages/Product/Product";
 import { Search } from "./pages/Search/Search";
 import { Cart } from "./pages/Cart/Cart";
 import { Wishlist } from "./pages/Wishlist/Wishlist";
+import { Trends } from "./pages/Trends/Trends";
+import { Deals } from "./pages/Deals/Deals";
+import { Brands } from "./pages/Brands/Brands";
 import styles from "./App.module.css";
 
 function App() {
@@ -29,6 +32,9 @@ function App() {
                   <Route path="/search" element={<Search />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/wishlist" element={<Wishlist />} />
+                  <Route path="/trends" element={<Trends />} />
+                  <Route path="/deals" element={<Deals />} />
+                  <Route path="/brands" element={<Brands />} />
                   <Route
                     path="/account"
                     element={

@@ -20,6 +20,19 @@ export const Deals = () => {
   const [displayCount, setDisplayCount] = useState(12);
 
   useEffect(() => {
+    document.title = 'Super Deals & Flash Sales - Vonte LAYERS';
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Shop amazing deals and flash sales at Vonte LAYERS. Save big on clothing, jewelry, and accessories with limited-time discounts.');
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'description';
+      meta.content = 'Shop amazing deals and flash sales at Vonte LAYERS. Save big on clothing, jewelry, and accessories with limited-time discounts.';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+    }
+  }, []);
+
+  useEffect(() => {
     let filtered = [...allProducts];
 
     // Price filter

@@ -19,10 +19,32 @@ export const Search = () => {
       setResults(searchResults);
       setIsSearching(false);
       addRecentSearch(query);
+      
+      document.title = `Search: "${query}" - Vonte LAYERS`;
+      const metaDescription = document.querySelector('meta[name="description"]');
+      const description = `Search results for "${query}" at Vonte LAYERS. Find ${results.length} products matching your search.`;
+      if (metaDescription) {
+        metaDescription.setAttribute('content', description);
+      } else {
+        const meta = document.createElement('meta');
+        meta.name = 'description';
+        meta.content = description;
+        document.getElementsByTagName('head')[0].appendChild(meta);
+      }
     } else {
       setResults([]);
+      document.title = 'Search Products - Vonte LAYERS';
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) {
+        metaDescription.setAttribute('content', 'Search for your favorite products at Vonte LAYERS. Browse our collection of clothing, jewelry, and accessories.');
+      } else {
+        const meta = document.createElement('meta');
+        meta.name = 'description';
+        meta.content = 'Search for your favorite products at Vonte LAYERS. Browse our collection of clothing, jewelry, and accessories.';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+      }
     }
-  }, [query, searchProducts, addRecentSearch]);
+  }, [query, searchProducts, addRecentSearch, results.length]);
 
   const trendingSearches = getTrendingSearches();
 

@@ -36,7 +36,7 @@ export const Home = () => {
       color: "var(--color-jewelry)",
     },
     {
-      title: "Urban Menswear",
+      title: "URBAN MEN'S WEAR",
       subtitle: "Sleek, Modern, Built to Last",
       image:
         "https://images.unsplash.com/photo-1521334884684-d80222895322?w=1400",
@@ -93,6 +93,19 @@ export const Home = () => {
   const nextSlide = () => setCurrentSlide((s) => (s + 1) % heroSlides.length);
 
   useEffect(() => {
+    document.title = 'Vonte LAYERS - Fashion Store | Clothing & Jewelry';
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Shop the latest fashion trends at Vonte LAYERS. Discover premium clothing for men, women, and kids, plus elegant jewelry and accessories. Free shipping on orders over $50.');
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'description';
+      meta.content = 'Shop the latest fashion trends at Vonte LAYERS. Discover premium clothing for men, women, and kids, plus elegant jewelry and accessories. Free shipping on orders over $50.';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+    }
+  }, []);
+
+  useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
     }, 5000);
@@ -138,7 +151,7 @@ export const Home = () => {
                     <h2 className={styles.slideTitle}>{slide.title}</h2>
                     <p className={styles.slideSubtitle}>{slide.subtitle}</p>
                     <Link to={slide.link} className={styles.slideButton}>
-                      Explore
+                      Shop Now →
                     </Link>
                   </div>
                 </div>

@@ -17,6 +17,19 @@ export const Brands = () => {
   const [displayCount, setDisplayCount] = useState(12);
 
   useEffect(() => {
+    document.title = 'Brand Zone - New Arrivals | Vonte LAYERS';
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Explore our Brand Zone at Vonte LAYERS. Discover the latest new arrivals and premium brand products in fashion and jewelry.');
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'description';
+      meta.content = 'Explore our Brand Zone at Vonte LAYERS. Discover the latest new arrivals and premium brand products in fashion and jewelry.';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+    }
+  }, []);
+
+  useEffect(() => {
     let filtered = [...allProducts];
 
     // Price filter

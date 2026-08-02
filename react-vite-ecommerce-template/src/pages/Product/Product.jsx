@@ -31,8 +31,20 @@ export const Product = () => {
       if (product.colors.length > 0) {
         setSelectedColor(product.colors[0]);
       }
+      
+      document.title = `${product.name} - $${product.price.toFixed(2)} | Vonte LAYERS`;
+      const metaDescription = document.querySelector('meta[name="description"]');
+      const description = `Shop ${product.name} at Vonte LAYERS. ${product.name} from our ${categoryData.name} collection. ${product.rating}★ rating with ${product.reviews} reviews. Free shipping on orders over $50.`;
+      if (metaDescription) {
+        metaDescription.setAttribute('content', description);
+      } else {
+        const meta = document.createElement('meta');
+        meta.name = 'description';
+        meta.content = description;
+        document.getElementsByTagName('head')[0].appendChild(meta);
+      }
     }
-  }, [product, addRecentlyViewed]);
+  }, [product, addRecentlyViewed, categoryData]);
 
   if (!product) {
     return (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { Button } from '../../components/Button/Button';
@@ -7,6 +7,19 @@ import styles from './Cart.module.css';
 
 export const Cart = () => {
   const { cartItems, updateQuantity, removeFromCart, getCartTotal, clearCart } = useCart();
+  
+  useEffect(() => {
+    document.title = 'Shopping Cart - Vonte LAYERS';
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Review your shopping cart at Vonte LAYERS. Complete your purchase with secure checkout and free shipping on orders over $50.');
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'description';
+      meta.content = 'Review your shopping cart at Vonte LAYERS. Complete your purchase with secure checkout and free shipping on orders over $50.';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+    }
+  }, []);
   const [promoCode, setPromoCode] = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
   const subtotal = getCartTotal();
